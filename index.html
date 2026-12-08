@@ -1,0 +1,243 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday ❤️</title>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #1d1235, #5d245c, #c04b77);
+    color: white;
+    overflow-x: hidden;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 500px;
+    text-align: center;
+    padding: 35px 25px;
+    border-radius: 25px;
+    background: rgba(255,255,255,0.10);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255,255,255,0.2);
+    box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.emoji {
+    font-size: 65px;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+h1 {
+    font-size: clamp(30px, 8vw, 42px);
+    margin: 15px 0;
+    color: #ffd6e7;
+    text-shadow: 0 0 15px #ff70ad;
+}
+
+.name {
+    color: #ffe28a;
+    font-size: 35px;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.subtitle {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #ffeaf3;
+}
+
+.cake {
+    font-size: 85px;
+    margin: 20px 0;
+    animation: bounce 2s infinite;
+}
+
+button {
+    background: linear-gradient(45deg, #ff4f91, #ff8bba);
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 25px;
+    box-shadow: 0 5px 20px #ff4f9180;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.07);
+}
+
+#message {
+    display: none;
+    margin-top: 25px;
+    line-height: 1.8;
+    font-size: 16px;
+    color: #fff0f5;
+    animation: appear 1s ease;
+}
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    font-size: 22px;
+    animation: float 7s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes float {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.footer {
+    margin-top: 25px;
+    font-size: 13px;
+    color: #ffc9df;
+}
+
+@media(max-width: 480px) {
+    .container {
+        padding: 30px 18px;
+    }
+    .name {
+        font-size: 29px;
+    }
+    .subtitle {
+        font-size: 14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="emoji">🎉🎈</div>
+
+    <h1>Happy Birthday!</h1>
+
+    <!-- Change the name here -->
+    <div class="name">Dear Someone ❤️</div>
+
+    <p class="subtitle">
+        Today is your special day! 🌸<br>
+        May your life always be filled with happiness,
+        love and beautiful memories.
+    </p>
+
+    <div class="cake">🎂</div>
+
+    <p class="subtitle">
+        Wishing you endless smiles and countless blessings!
+    </p>
+
+    <button onclick="showMessage()">
+        Open Your Surprise 💌
+    </button>
+
+    <div id="message">
+        <h2>💖 A Special Message 💖</h2>
+        <p>
+            May every dream of yours come true.
+            May your smile never fade and may every
+            new day bring you more reasons to be happy.
+
+            You deserve all the beautiful things
+            this world has to offer.
+
+            <br><br>
+            Once Again, Happy Birthday! 🥳❤️
+        </p>
+    </div>
+
+    <div class="footer">
+        Made with ❤️ Just For You
+    </div>
+
+</div>
+
+<script>
+
+// Confetti animation
+function launchConfetti() {
+    confetti({
+        particleCount: 150,
+        spread: 100,
+        origin: { y: 0.6 }
+    });
+}
+
+window.onload = function() {
+    launchConfetti();
+};
+
+// Surprise message
+function showMessage() {
+    document.getElementById("message").style.display = "block";
+
+    launchConfetti();
+
+    setTimeout(() => {
+        launchConfetti();
+    }, 500);
+}
+
+// Floating hearts
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = ["❤️", "💗", "💕", "💖", "✨"][
+        Math.floor(Math.random() * 5)
+    ];
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 8000);
+}
+
+setInterval(createHeart, 500);
+
+</script>
+
+</body>
+</html>
